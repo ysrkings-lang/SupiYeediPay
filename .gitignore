@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+storage/logs/*
+storage/cache/*
+.superpowers/
+.worktrees/
+*.log
+
+# local-only
+.env
+_backup_before_*/
+*.whl
+*.zip
+*.mp4
+**/build/
+.gradle/
+**/.gradle/
+*.apk
+*.jar
+node_modules/
+filechanges/
+tests/e2e/
+storage/*
+!storage/.gitkeep
