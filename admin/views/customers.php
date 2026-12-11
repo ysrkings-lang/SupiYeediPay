@@ -114,6 +114,8 @@ $fmtCount = static function ($v): string {
             <th>Code</th>
             <th>Login ID</th>
             <th>Name</th>
+            <th>Permanent Link</th>
+            <th>Actions</th>
             <th>Phone</th>
             <th>Account</th>
             <th>Status</th>
@@ -124,8 +126,6 @@ $fmtCount = static function ($v): string {
             <th>Monthly</th>
             <th>Daily attempts</th>
             <th>Max pending</th>
-            <th>Permanent Link</th>
-            <th>Actions</th>
         </tr>
         </thead>
         <tbody>
@@ -136,6 +136,13 @@ $fmtCount = static function ($v): string {
             <td data-label="Code"><?=e($c['code'])?></td>
             <td data-label="Login ID"><?=e($c['login_id'] ?? '')?></td>
             <td data-label="Name"><?=e($c['name'])?></td>
+            <td data-label="Permanent Link" class="mono customers-pay-link"><a href="<?=e($payLink)?>" target="_blank" rel="noopener"><?=e($payLink)?></a></td>
+            <td data-label="Actions">
+                <div class="row customers-row-actions">
+                    <a class="btn btn2" href="<?=e(url('/admin/customers?edit='.$c['code']))?>">Edit</a>
+                    <a class="btn btn2" href="<?=e(url('/admin/customers/'.$c['code']))?>">Manage</a>
+                </div>
+            </td>
             <td data-label="Phone"><?=e($c['phone'])?></td>
             <td data-label="Account" class="mono"><?=e($c['account_number'] ?? '')?></td>
             <td data-label="Status"><?=((int)$c['active'] ? 'ACTIVE' : 'DISABLED')?></td>
@@ -146,13 +153,6 @@ $fmtCount = static function ($v): string {
             <td data-label="Monthly"><?=e($fmtLimit($c['monthly_limit'] ?? null))?></td>
             <td data-label="Daily attempts"><?=e($fmtCount($c['daily_txn_count_limit'] ?? null))?></td>
             <td data-label="Max pending"><?=e($fmtCount($c['max_pending_attempts'] ?? null))?></td>
-            <td data-label="Permanent Link" class="mono customers-pay-link"><a href="<?=e($payLink)?>" target="_blank" rel="noopener"><?=e($payLink)?></a></td>
-            <td data-label="Actions">
-                <div class="row customers-row-actions">
-                    <a class="btn btn2" href="<?=e(url('/admin/customers?edit='.$c['code']))?>">Edit</a>
-                    <a class="btn btn2" href="<?=e(url('/admin/customers/'.$c['code']))?>">Manage</a>
-                </div>
-            </td>
         </tr>
         <?php endforeach; ?>
         <?php if (!$customers): ?>
